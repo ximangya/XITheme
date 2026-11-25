@@ -55,7 +55,8 @@
 
 ### 字体
 
-- `--xi-font`：`Segoe UI Variable Text` → `Segoe UI` → `system-ui` → `PingFang SC` → `Microsoft YaHei UI` → `Microsoft YaHei`。
+- `--xi-font`：`XI Punctuation`（内置标点子集）→ `Segoe UI Variable Text` → `Segoe UI` → `system-ui` → `PingFang SC` → `Microsoft YaHei UI` → `Microsoft YaHei`。
+- 可选全站字体：系统字体、源泉圆体、粗圆、宋体、雅楷；`--xi-font` / `--xi-font-display` 会整体替换，但 `XI Punctuation` 始终排在最前。
 - `--xi-font-display`：Segoe UI Variable Display 家族（标题、大数字）。
 - `--xi-mono`：Cascadia Code → Consolas（代码块、下载信息）。
 - 正文 15px / 行高 1.75；正文区 `.xi-content` 16px / 1.9；容器 `.xi-container` 最大 1180px，左右 20px 内边距。

@@ -4,7 +4,7 @@ WordPress 主题，视觉语言是 **WinUI 3（Fluent）× 液态玻璃**。本�
 
 ## 一句话现状
 
-- 主题版本 `V1.4`，内部构建号 `3025`（`functions.php` 的 `XI_BUILD`，`style.css` 的 `Version`）。**版本规则：每次小修改 XI_BUILD +5**（3000 → 3005 → 3010…），发版时同步更新。
+- 主题版本 `V1.5`，内部构建号 `3030`（`functions.php` 的 `XI_BUILD`，`style.css` 的 `Version`）。**版本规则：每次小修改 XI_BUILD +5**（3000 → 3005 → 3010…），发版时同步更新。
 - 153 个 PHP 文件、约 3.3 万行；无 npm / 无构建步骤，PHP + CSS + 原生 JS 直接运行。
 - 功能范围：博客、前台投稿 / 编辑器（30 个区块）、用户体系（登录 / 积分 / VIP / 卡密）、发卡网商城（卡密 / 软件，自动发放）、论坛、第三方登录、AI 摘要、站点美化。
 - Git：`origin` = <https://github.com/ximangya/XITheme.git>，`main` 已包含上游全部历史 + 本地基线提交。
@@ -46,6 +46,7 @@ xi/
 │  ├─ css/shop.css          商城
 │  ├─ js/                   main / interact / beautify / editor / shop / pay / code
 │  ├─ fonts/gensen-rounded/ 源泉圆体（OFL）
+│  ├─ fonts/punctuation/    Noto Sans SC 标点子集（OFL）
 │  └─ vendor/               Font Awesome 4.7、highlight.js、qrcode
 ├─ template-parts/          片段（卡片、循环、页头等）
 └─ *.php                    模板层级：index/single/page/archive/taxonomy/user-center/write/bbs-new…

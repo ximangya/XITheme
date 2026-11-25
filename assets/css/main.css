@@ -3,6 +3,22 @@
    Mica 底色 + Fluent 控件 + 半透明玻璃卡片 / 高光描边
    ========================================================== */
 
+/* 中文标点使用内置 Noto Sans SC 子集（大陆字形），避免圆体/台湾字形把逗号、句号画在字面中央 */
+@font-face {
+  font-family: "XI Punctuation";
+  src: url("../fonts/punctuation/NotoSansSC-Punctuation.woff2") format("woff2"),
+       local("Microsoft YaHei"),
+       local("微软雅黑"),
+       local("Microsoft YaHei UI"),
+       local("PingFang SC"),
+       local("Noto Sans CJK SC"),
+       local("Source Han Sans SC"),
+       local("SimSun"),
+       local("宋体");
+  unicode-range: U+00B7, U+2000-206F, U+3000-303F, U+FF00-FFEF;
+  font-display: swap;
+}
+
 :root {
   --xi-main: #2bb39a;
   --xi-radius: 16px;
@@ -38,8 +54,8 @@
   --xi-shadow: 0 1px 2px rgba(10, 40, 34, .04), 0 10px 30px -12px rgba(10, 40, 34, .16);
   --xi-shadow-hover: 0 2px 4px rgba(10, 40, 34, .05), 0 22px 44px -16px rgba(10, 40, 34, .24);
 
-  --xi-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --xi-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --xi-font: "XI Punctuation", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --xi-font-display: "XI Punctuation", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --xi-mono: "Cascadia Code", Consolas, Menlo, monospace;
 }
 

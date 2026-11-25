@@ -13,6 +13,22 @@ function xi_font_gensen()
 }
 
 /**
+ * 全站字体栈；中文标点统一交给系统大陆字体，避免圆体把标点画在字面中央
+ */
+function xi_font_stack($family)
+{
+    $stacks = array(
+        'system' => '"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif',
+        'gensen' => '"Xi GenSen Rounded","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif',
+        'round'  => '"YouYuan","Yuanti SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif',
+        'song'   => '"SimSun","Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif',
+        'kai'    => '"LXGW WenKai","KaiTi","Kaiti SC","STKaiti","KaiTi_GB2312",serif',
+    );
+    $stack = isset($stacks[$family]) ? $stacks[$family] : $stacks['system'];
+    return '"XI Punctuation",' . $stack;
+}
+
+/**
  * 前端脚本需要的配置，没有任何效果开启时返回空数组
  */
 function xi_fx_config()
@@ -149,12 +165,18 @@ function xi_beautify_enqueue()
 {
     $uri = get_template_directory_uri();
 
-    if (xi_font_gensen()) {
-        wp_enqueue_style('xi-font-gensen', $uri . '/assets/fonts/gensen-rounded/font.css', array(), XI_VERSION);
-        $stack = "'Xi GenSen Rounded'";
+    $family = _xz('font_family', 'system');
+    if (!in_array($family, array('system', 'gensen', 'round', 'song', 'kai'), true)) {
+        $family = 'system';
+    }
+    if ($family !== 'system') {
+        if ($family === 'gensen') {
+            wp_enqueue_style('xi-font-gensen', $uri . '/assets/fonts/gensen-rounded/font.css', array(), XI_VERSION);
+        }
+        $stack = xi_font_stack($family);
         $css   = _xz('font_scope', 'all') === 'title'
-            ? ':root{--xi-font-display:' . $stack . ',"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI",sans-serif}'
-            : ':root{--xi-font:' . $stack . ',"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--xi-font-display:var(--xi-font)}';
+            ? ':root{--xi-font-display:' . $stack . '}'
+            : ':root{--xi-font:' . $stack . ';--xi-font-display:var(--xi-font)}';
         wp_add_inline_style('xi-main', $css);
     }
 

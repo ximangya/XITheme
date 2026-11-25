@@ -12,6 +12,14 @@
 
 > 请下载 Releases 里的安装包，而不是 GitHub 自动生成的「Source code」压缩包：后者的目录名不是 `xi`，直接上传会导致主题名称和路径不一致。
 
+## V1.5 更新
+
+- 全站字体新增「粗圆」「宋体」「雅楷」，可在站点美化中切换
+- 中文标点改用内置 Noto Sans SC 大陆标点子集，修复自定义字体下逗号、句号等显示在字面中央的问题
+- 字体使用范围支持「全部文字」或「仅标题与 LOGO」
+- 源泉圆体继续内置按字频切片加载；粗圆、宋体、雅楷使用系统字体并在缺失时自动回落
+- 完整变更见 [CHANGELOG.md](CHANGELOG.md)
+
 ## V1.4 更新
 
 - 新增「幸运大转盘」页面，首次进入后台自动创建，也可用页面模板手动创建
@@ -59,7 +67,7 @@
 - 淡白 / 青薄荷配色，深浅色一键切换，主题色可自定义（深色模式可单独配色）
 - WinUI 3 风格液态玻璃界面，圆角、模糊度可调
 - 顶部多功能组件：幻灯片、搜索框、图标卡片、按钮组（7 种样式、6 种点击动作、动效）
-- 站点美化：自定义字体、LOGO 扫光、动态标题、灵动岛提示、飘落特效、小型音乐播放器、幸运大转盘
+- 站点美化：全站字体（系统 / 源泉圆体 / 粗圆 / 宋体 / 雅楷）、LOGO 扫光、动态标题、灵动岛提示、飘落特效、小型音乐播放器、幸运大转盘
 - 文章头图、阅读进度条、文章目录、相关文章、面包屑
 
 **内容与编辑**
@@ -159,6 +167,7 @@ xi/
 - [highlight.js](https://highlightjs.org/)：BSD-3-Clause
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)：MIT
 - [源泉圆体 GenSenRounded2](https://github.com/ButTaiwan/gensen-font)（ButTaiwan）字体子集：SIL OFL 1.1
+- [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) 中文标点子集：SIL OFL 1.1
 
 ## 作者
 
